@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"buguowen.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="MonoBehaviour Unity脚本默认继承的基类  提供脚本挂载到GameObject  Unity引擎进行生命周期和PlayerLoop调度(创建,激活,更新,销毁受引擎管理)  1.不能构造函数初始化 2.生命周期不由程序员控制 3.是否接收回调, 取决于对象&#x2F;组件激活状态, 引擎当前的运行阶段    初始化 场景中一开始存在, 处于激活状态的对象 Awake-OnEnabl">
+<meta property="og:type" content="article">
+<meta property="og:title" content="脚本生命周期">
+<meta property="og:url" content="http://buguowen.github.io/2026/05/06/Unity/%E8%84%9A%E6%9C%AC%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/index.html">
+<meta property="og:site_name" content="BLOG">
+<meta property="og:description" content="MonoBehaviour Unity脚本默认继承的基类  提供脚本挂载到GameObject  Unity引擎进行生命周期和PlayerLoop调度(创建,激活,更新,销毁受引擎管理)  1.不能构造函数初始化 2.生命周期不由程序员控制 3.是否接收回调, 取决于对象&#x2F;组件激活状态, 引擎当前的运行阶段    初始化 场景中一开始存在, 处于激活状态的对象 Awake-OnEnabl">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-05-06T13:10:43.000Z">
+<meta property="article:modified_time" content="2026-05-21T16:54:03.702Z">
+<meta property="article:author" content="buguowen">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://buguowen.github.io/2026/05/06/Unity/%E8%84%9A%E6%9C%AC%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"http://buguowen.github.io/2026/05/06/Unity/%E8%84%9A%E6%9C%AC%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/","path":"2026/05/06/Unity/脚本生命周期/","title":"脚本生命周期"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>脚本生命周期 | BLOG</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">BLOG</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#MonoBehaviour"><span class="nav-number">1.</span> <span class="nav-text">MonoBehaviour</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">2.</span> <span class="nav-text">初始化</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%A7%E6%9B%B4%E6%96%B0"><span class="nav-number">3.</span> <span class="nav-text">帧更新</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%A7%E8%A1%8C%E9%A1%BA%E5%BA%8F%E6%8E%A7%E5%88%B6"><span class="nav-number">4.</span> <span class="nav-text">执行顺序控制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Scrip-Execution-Order"><span class="nav-number">4.1.</span> <span class="nav-text">[Scrip Execution Order]</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Player-Loop"><span class="nav-number">5.</span> <span class="nav-text">Player Loop</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%AF%E7%94%A8-%E5%81%9C%E7%94%A8-%E9%94%80%E6%AF%81"><span class="nav-number">6.</span> <span class="nav-text">启用 - 停用 - 销毁</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="buguowen"
+      src="/images/avatar.png">
+  <p class="site-author-name" itemprop="name">buguowen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/buguowen" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;buguowen" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zaigao@outlook.com" title="E-Mail → mailto:zaigao@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://buguowen.github.io/2026/05/06/Unity/%E8%84%9A%E6%9C%AC%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="buguowen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="BLOG">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="脚本生命周期 | BLOG">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          脚本生命周期
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-05-06 21:10:43" itemprop="dateCreated datePublished" datetime="2026-05-06T21:10:43+08:00">2026-05-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-05-22 00:54:03" itemprop="dateModified" datetime="2026-05-22T00:54:03+08:00">2026-05-22</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Unity/" itemprop="url" rel="index"><span itemprop="name">Unity</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h2 id="MonoBehaviour"><a href="#MonoBehaviour" class="headerlink" title="MonoBehaviour"></a>MonoBehaviour</h2><ol>
+<li><p>Unity脚本默认继承的基类</p>
+</li>
+<li><p>提供脚本挂载到GameObject</p>
+</li>
+<li><p>Unity引擎进行生命周期和PlayerLoop调度(创建,激活,更新,销毁受引擎管理)</p>
+<blockquote>
+<p>1.不能构造函数初始化</p>
+<p>2.生命周期不由程序员控制</p>
+<p>3.是否接收回调, 取决于对象&#x2F;组件激活状态, 引擎当前的运行阶段</p>
+</blockquote>
+</li>
+</ol>
+<h2 id="初始化"><a href="#初始化" class="headerlink" title="初始化"></a>初始化</h2><ol>
+<li><p>场景中一开始存在, 处于激活状态的对象<br> Awake-OnEnable-Start-首帧Update</p>
+</li>
+<li><p>Awake<br> <strong>1.脚本实例加载时调用</strong><br>   场景加载&amp;&amp;对象激活, 或者Instantiate后调用<br>   只要场景加载&amp;&amp;对象激活, 即使脚本组件disabled, 也会调用<br> 2.Awake先于任何Start<br> 3.不同GameObject, Awake调用顺序不确定</p>
+<blockquote>
+<p>[建议]</p>
+<p>​    1.脚本组件内部初始化</p>
+<p>​    2.缓存本对象上稳定存在的引用</p>
+<p>​    3.不适合依赖另一个对象的Awake已经先完成</p>
+<p>[?]</p>
+<p>​    引擎加载时, 一个对象创建, 身上的组件一定也会有实例, 然后才是Awake各个组件, 所以Awake缓存本对象引用没有问题</p>
+</blockquote>
+</li>
+</ol>
+<blockquote>
+</blockquote>
+<pre><code>&gt; **[Awake可以查对象, 但不适合跨对象协作]**
+&gt;
+&gt; ​	1.先初始化对象, 再调用对象上脚本的Awake
+&gt;
+&gt; ​	2.Awake时, 对象已经存在, 查询是安全的
+&gt;
+&gt; ​	3.不同对象的Awake先后不确定, 适合建立引用, 不适合依赖别的对象在Awake中产生的副作用
+&gt;
+&gt; ​	4.跨对象协作放到Start, 或显式初始化, 如手写 `Init()`
+&gt;
+&gt; **[运行时才激活的对象]**
+&gt;
+&gt; ​	1.激活时, 先执行Awake, 再执行OnEnable (运行时插入)
+&gt;
+&gt; ​	2.第一次参与逐帧更新前执行Start	
+</code></pre>
+<ol start="3">
+<li><p>OnEnable<br> 1.组件enabled且对象active时调用<br> 2.语义: 组件开始参与运行时</p>
+</li>
+<li><p>Start<br> 1.脚本启用后的那一帧, 第一次Update之前调用</p>
+<blockquote>
+<p>1.依赖其他对象初始化完成后</p>
+<p>2.首次运行时的初始化</p>
+<p>3.连接多个对象之间的信息</p>
+</blockquote>
+</li>
+<li><p>Awake: 初始化自己,缓存本地依赖<br> OnEnable: 注册,订阅,恢复运行态<br> Start: 依赖别人初始化后的启动逻辑</p>
+</li>
+</ol>
+<hr>
+<h2 id="帧更新"><a href="#帧更新" class="headerlink" title="帧更新"></a>帧更新</h2><ol>
+<li><p>Update只是整帧的一个阶段</p>
+</li>
+<li><p>FixedUpdate<br> 1.固定时间步长<br> 2.可能一帧调用多次, 也可能一帧一次都不调用<br> 3.物理计算 - 所有物理计算和更新紧接在之后</p>
+<blockquote>
+<p>[适用场景] 物理系统</p>
+<p>​    1.刚体受力</p>
+<p>​    2.物理驱动移动</p>
+<p>​    3.基于物理时间步的控制逻辑</p>
+</blockquote>
+</li>
+<li><p>Update<br> 1.每帧调用一次<br> 2.主要的帧更新函数</p>
+</li>
+<li><p>LateUpdate: <strong>收尾</strong><br> 1.每帧调用一次<br> 2.所有Update完成后执行<br> 3.语义: 在本帧主要对象更新完成后, 进行依赖它们结果的<strong>收尾计算</strong></p>
+<blockquote>
+<p>[适用场景] 跟随相机</p>
+<p>​    1.角色在Update里移动</p>
+<p>​    2.相机在LateUpdate里根据角色最终位置更新</p>
+<p>​    3.避免角色和相机抢时序导致抖动.</p>
+</blockquote>
+</li>
+<li><p>Update - 采样输入, 更新状态机, 计算本帧工作 (输入通常和渲染帧同步采样)<br> FixedUpdate - 使用刚体, 物理系统<br> LateUpdate - 相机跟随, 挂点同步, 收尾修正</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>[为什么输入采样写入<code>FixedUpdate</code>容易出问题]</strong></p>
+<p>输入采样通常跟渲染帧同步，而 FixedUpdate 运行在固定步长上，<strong>两者频率并不一致</strong>。这样就会出现两种情况：</p>
+<p>​	某一渲染帧里可能没有 FixedUpdate，也可能有多个 FixedUpdate。对于 GetKeyDown 这类只在一个渲染帧内成立的输入边沿，如果在 FixedUpdate 里读，就可能<strong>漏采</strong>；</p>
+<p>​	尤其像 GetKeyDown &#x2F; GetButtonDown 这种<strong>边沿输入</strong>，如果放在 FixedUpdate 里读，就更容易在帧率和固定步长不同步时漏掉。</p>
+<p>​	反过来如果一个渲染帧内跑了多个 FixedUpdate，还可能对同一份输入做<strong>重复消费</strong>。</p>
+<p>​	所以更稳的做法是在 Update 采样输入，再把结果交给 FixedUpdate 或业务层消费。</p>
+<hr>
+<p><strong>[生产结果&#x2F;消费结果]</strong></p>
+<p>​	判断Update还是FixedUpdate: 这段逻辑, 在生产结果(Update), 还是消费结果(FixedUpdate)</p>
+</blockquote>
+<hr>
+<h2 id="执行顺序控制"><a href="#执行顺序控制" class="headerlink" title="执行顺序控制"></a>执行顺序控制</h2><ol>
+<li>同一事件, 不同脚本间, 顺序不一定</li>
+</ol>
+<h3 id="Scrip-Execution-Order"><a href="#Scrip-Execution-Order" class="headerlink" title="[Scrip Execution Order]"></a>[Scrip Execution Order]</h3><ol>
+<li>Script Execution Order 只能解决<strong>不同脚本类</strong>在<strong>同一事件</strong>类别里的顺序</li>
+<li>不能控制<strong>同类脚本</strong>, <strong>不同实例</strong>之间的顺序</li>
+<li>不能<strong>跨生命周期阶段</strong>排序</li>
+<li>时序<strong>隐式在配置</strong>, 维护成本高<br> 一旦项目依赖它太多，时序关系会变成“散落在 Project Settings 里的隐式规则”</li>
+<li>更稳的是显式数据流、初始化编排、管理器调度，而不是靠全局顺序补丁</li>
+</ol>
+<hr>
+<h2 id="Player-Loop"><a href="#Player-Loop" class="headerlink" title="Player Loop"></a>Player Loop</h2><p>Initialization</p>
+<p>EarlyUpdate</p>
+<p>FixedUpdate<br>  -&gt; ScriptRunBehaviourFixedUpdate<br>  -&gt; Physics</p>
+<p>PreUpdate</p>
+<p>Update<br>  -&gt; ScriptRunBehaviourUpdate</p>
+<p>PreLateUpdate<br>  -&gt; ScriptRunBehaviourLateUpdate</p>
+<p>PostLateUpdate<br>  -&gt; 渲染、Canvas、收尾</p>
+<hr>
+<h2 id="启用-停用-销毁"><a href="#启用-停用-销毁" class="headerlink" title="启用 - 停用 - 销毁"></a>启用 - 停用 - 销毁</h2><ol>
+<li>OnEnable&#x2F;OnDisable - 参与运行&#x2F;退出运行<br> 1.OnDisable - disabled时调用 | 对象销毁时调用<br> 2.脚本重新编译后,重新加载 - 先OnDisable再OnEnable(?)<br> 3.表达是否参与运行时</li>
+<li>OnDestroy - 对象结束生命周期<br> 1.对象销毁&#x2F;场景结束 -&gt; 触发<br> 2.只会对曾经active过的对象调用</li>
+<li>切场景后幽灵回调<br> 1.订阅了事件, 没有退订<br> 2.对象禁用和销毁路径不一致(?)<br> 3.某些管理器还持有委托,下一次场景触发出现异常</li>
+</ol>
+<blockquote>
+<p>OnEnable - 进入运行</p>
+<p>OnDisable - 退出运行</p>
+<p>OnDestroy - 清理销毁对象</p>
+</blockquote>
+<hr>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><ol>
+<li>职责分配 - 生命周期重点在职责分配</li>
+<li>生命周期函数本身尽量短, 只负责调用明确的方法<br> 1.时序意图清除<br> 2.方便调试维护</li>
+<li>常见错误<br> 1.初始化全塞进Awake: 对外依赖时序混乱,对象间初始化耦合严重<br> 2.帧更新全塞进Update: 时序不清,抖动,错帧</li>
+<li>逻辑 - 时序<br> 发生在引擎哪个阶段: 初始化, 帧更新, 收尾<br> 依赖谁完成<br> 结果被谁消费</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/05/06/C++/STL/" rel="prev" title="STL">
+                  <i class="fa fa-angle-left"></i> STL
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/05/06/Unity/GameObject_Component_Transform/" rel="next" title="GameObject_Component_Transform">
+                  GameObject_Component_Transform <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">buguowen</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

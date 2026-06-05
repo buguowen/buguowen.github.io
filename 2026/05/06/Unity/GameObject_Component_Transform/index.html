@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"buguowen.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="概要GameObject 场景中装组件的容器Component 挂在实体上的功能组件Transform 为实体提供空间信息的组件 [GameObject] 属性 - 名字|激活状态|Tag|Layer 组件的容器 场景树占一个位置  [组合好处] GameObject+Component 游戏对象的功能是横向组合出来的, 而不是纵向继承 各个功能解耦  独立: 不影响其他功能(添加, 删除, 启">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GameObject_Component_Transform">
+<meta property="og:url" content="http://buguowen.github.io/2026/05/06/Unity/GameObject_Component_Transform/index.html">
+<meta property="og:site_name" content="BLOG">
+<meta property="og:description" content="概要GameObject 场景中装组件的容器Component 挂在实体上的功能组件Transform 为实体提供空间信息的组件 [GameObject] 属性 - 名字|激活状态|Tag|Layer 组件的容器 场景树占一个位置  [组合好处] GameObject+Component 游戏对象的功能是横向组合出来的, 而不是纵向继承 各个功能解耦  独立: 不影响其他功能(添加, 删除, 启">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-05-06T13:10:43.000Z">
+<meta property="article:modified_time" content="2026-05-11T19:40:10.822Z">
+<meta property="article:author" content="buguowen">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://buguowen.github.io/2026/05/06/Unity/GameObject_Component_Transform/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"http://buguowen.github.io/2026/05/06/Unity/GameObject_Component_Transform/","path":"2026/05/06/Unity/GameObject_Component_Transform/","title":"GameObject_Component_Transform"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>GameObject_Component_Transform | BLOG</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">BLOG</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A6%82%E8%A6%81"><span class="nav-number">1.</span> <span class="nav-text">概要</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#GameObject"><span class="nav-number">1.1.</span> <span class="nav-text">[GameObject]</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88%E5%A5%BD%E5%A4%84-GameObject-Component"><span class="nav-number">1.2.</span> <span class="nav-text">[组合好处] GameObject+Component</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Component"><span class="nav-number">1.3.</span> <span class="nav-text">[Component]</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Transform"><span class="nav-number">1.4.</span> <span class="nav-text">[Transform]</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9D%90%E6%A0%87%E7%B3%BB"><span class="nav-number">2.</span> <span class="nav-text">坐标系</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A9%E6%94%BE-localScale-lossyScale-%E7%BC%A9%E6%94%BE%E9%99%B7%E9%98%B1"><span class="nav-number">2.1.</span> <span class="nav-text">[缩放] localScale | lossyScale | 缩放陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SetParent-worldPositionStays"><span class="nav-number">2.2.</span> <span class="nav-text">[SetParent] worldPositionStays</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%BF%80%E6%B4%BB%E7%8A%B6%E6%80%81"><span class="nav-number">3.</span> <span class="nav-text">激活状态</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Tag-%E5%92%8C-Layer"><span class="nav-number">4.</span> <span class="nav-text">Tag 和 Layer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BC%98%E5%85%88%E7%94%A8-CompareTag"><span class="nav-number">4.1.</span> <span class="nav-text">[优先用 CompareTag ]</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8E%B7%E5%8F%96%E7%BB%84%E4%BB%B6"><span class="nav-number">5.</span> <span class="nav-text">获取组件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#GetComponent-%E9%97%AE%E9%A2%98"><span class="nav-number">5.1.</span> <span class="nav-text">[ GetComponent 问题]</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TryGetComponent-%E4%BD%9C%E7%94%A8-%E5%AD%98%E5%9C%A8%E6%80%A7%E5%88%A4%E6%96%AD-%E7%BB%93%E6%9E%9C"><span class="nav-number">5.2.</span> <span class="nav-text">[ TryGetComponent 作用] 存在性判断 + 结果</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E9%A2%98-%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB-%E6%80%A7%E8%83%BD"><span class="nav-number">5.3.</span> <span class="nav-text">[问题] 依赖关系 | 性能</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E6%80%81%E5%A2%9E%E5%88%A0%E7%BB%84%E4%BB%B6"><span class="nav-number">6.</span> <span class="nav-text">动态增删组件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Object-Destroy"><span class="nav-number">6.1.</span> <span class="nav-text">[ Object.Destroy ]</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Transform%E5%BA%94%E7%94%A8"><span class="nav-number">7.</span> <span class="nav-text">Transform应用</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="buguowen"
+      src="/images/avatar.png">
+  <p class="site-author-name" itemprop="name">buguowen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/buguowen" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;buguowen" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zaigao@outlook.com" title="E-Mail → mailto:zaigao@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://buguowen.github.io/2026/05/06/Unity/GameObject_Component_Transform/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="buguowen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="BLOG">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="GameObject_Component_Transform | BLOG">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          GameObject_Component_Transform
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-05-06 21:10:43" itemprop="dateCreated datePublished" datetime="2026-05-06T21:10:43+08:00">2026-05-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-05-12 03:40:10" itemprop="dateModified" datetime="2026-05-12T03:40:10+08:00">2026-05-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Unity/" itemprop="url" rel="index"><span itemprop="name">Unity</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><hr>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p><strong>GameObject</strong> 场景中装组件的容器<br><strong>Component</strong> 挂在实体上的功能组件<br><strong>Transform</strong> 为实体提供空间信息的组件</p>
+<h3 id="GameObject"><a href="#GameObject" class="headerlink" title="[GameObject]"></a>[GameObject]</h3><ul>
+<li><strong>属性</strong> - 名字|激活状态|Tag|Layer</li>
+<li><strong>组件的容器</strong></li>
+<li>场景树占一个位置</li>
+</ul>
+<h3 id="组合好处-GameObject-Component"><a href="#组合好处-GameObject-Component" class="headerlink" title="[组合好处] GameObject+Component"></a>[组合好处] GameObject+Component</h3><ul>
+<li>游戏对象的功能是<strong>横向组合</strong>出来的, 而不是纵向继承</li>
+<li><strong>各个功能解耦</strong><br>  独立: 不影响其他功能(添加, 删除, 启用, 禁用)<br>  复用: 同一个功能可以复用到很多对象, 不需要只是多一个功能就新写一个子类</li>
+<li><strong>运行时灵活</strong><br>  运行时, 可以进行组件查找,启用禁用,增加删除<br>  继承更强调“对象是什么类型”<br>  组合更强调“对象具备哪些能力”</li>
+<li>贴合编辑器工作流: Unity支持在Inspector里挂载组件, 配置参数</li>
+</ul>
+<h3 id="Component"><a href="#Component" class="headerlink" title="[Component]"></a>[Component]</h3><p>功能组件, 必须挂载到 <code>GameObject</code> 上</p>
+<ul>
+<li><p><code>gameObject</code><br>  组件知道自己挂在哪个对象上<br>  所以也知道 <code>transform</code> (每个对象一定有tranform) <code>tag</code> …</p>
+</li>
+<li><p><strong>生命周期由Unity调度</strong></p>
+<ol>
+<li>必须挂载到对象</li>
+<li>依赖场景, 对象激活状态, 组件启动状态</li>
+</ol>
+</li>
+</ul>
+<h3 id="Transform"><a href="#Transform" class="headerlink" title="[Transform]"></a>[Transform]</h3><ul>
+<li><strong>每个GameObject必须有且只有一个</strong><br>  Unity场景中, 一个对象存在, 必须有空间<br>  场景树, 层级等, 都依赖Transform</li>
+<li><strong>存储空间信息</strong> - position, rotation, scale</li>
+<li><strong>层级关系</strong> - Scene本质: <strong>Transform树</strong><ol>
+<li>可以有一个父节点</li>
+<li>可以有多个子节点</li>
+<li>空间信息, <strong>随层级影响</strong></li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p>[挂点思维] - 划分空间职责</p>
+<p>​	整体移动, 武器挂点, 血条挂点…</p>
+<p>[Transform.root] - 从局部挂点回溯到完整实体</p>
+<p>​	拿到子节点碰撞体, 业务逻辑需要整体的实体</p>
+</blockquote>
+<hr>
+<h2 id="坐标系"><a href="#坐标系" class="headerlink" title="坐标系"></a>坐标系</h2><ul>
+<li><p><strong>position - 世界坐标</strong><br>  整体移动</p>
+</li>
+<li><p><strong>localPosition - 相对父节点的局部坐标</strong><br>  挂点偏移, 局部摆放, 局部复位</p>
+</li>
+<li><p><strong>rotation - 世界旋转</strong></p>
+</li>
+<li><p><strong>localRotation - 相对父节点的局部旋转</strong></p>
+</li>
+</ul>
+<h3 id="缩放-localScale-lossyScale-缩放陷阱"><a href="#缩放-localScale-lossyScale-缩放陷阱" class="headerlink" title="[缩放] localScale | lossyScale | 缩放陷阱"></a>[缩放] localScale | lossyScale | 缩放陷阱</h3><p><code>localScale</code> - 相对父节点的局部缩放<br><code>lossyScale</code> - 最终近似世界缩放结果 &#x2F;&#x2F;?</p>
+<ul>
+<li><p><strong>父节点缩放影响所有子节点</strong></p>
+</li>
+<li><p><strong>非均匀缩放</strong> - 空间问题</p>
+<ol>
+<li>子节点模型扭曲</li>
+<li>碰撞体位置对不上</li>
+<li>挂点位置对不上</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p>[建议]</p>
+<p>​	1.根节点保持单位缩放</p>
+<p>​	2.美术模型缩放, 在模型导入节点处理完成</p>
+<p>​	3.避免在复杂缩放层级下, 挂载挂点</p>
+</blockquote>
+<h3 id="SetParent-worldPositionStays"><a href="#SetParent-worldPositionStays" class="headerlink" title="[SetParent] worldPositionStays"></a>[SetParent] worldPositionStays</h3><ul>
+<li><strong>运行时换父节点</strong> - 保留世界空间|保留局部关系<ol>
+<li>保留当前世界空间, 反推出新的局部坐标 - <code>worldPositionStays = true</code></li>
+<li>保留相对新父节点的局部关系 - <code>worldPositionStays = false</code></li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p>true - 临时整理层级(?) | 运行时切换父节点, 不希望物体跳动</p>
+<p>​	换归属，但先别让它在世界里跳位置</p>
+<p>false - 挂点切换, 复位</p>
+<p>​	立刻按新挂点的局部规则站位</p>
+</blockquote>
+<hr>
+<h2 id="激活状态"><a href="#激活状态" class="headerlink" title="激活状态"></a>激活状态</h2><ul>
+<li><strong>GameObject的激活状态</strong><ol>
+<li><code>activeSelf</code> - 对象自身的激活标记</li>
+<li><code>activeInHierarchy</code> - 层级影响后的实际激活状态</li>
+</ol>
+</li>
+<li><code>SetActive</code> - 改变 <code>activeSelf</code> 对象本身激活状态<ol>
+<li>对象以及子树在层级禁用</li>
+<li>对象以及子树的组件禁用</li>
+</ol>
+</li>
+<li><strong>组件的激活状态</strong> - <code>Behaviour.enabled</code><ol>
+<li>只影响当前继承自<code>Behiviour</code>的组件</li>
+<li>不是所有组件都有enabled</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="Tag-和-Layer"><a href="#Tag-和-Layer" class="headerlink" title="Tag 和 Layer"></a>Tag 和 Layer</h2><ul>
+<li><strong>Tag - 标记标签</strong><br>  身份识别: 你是谁</li>
+<li><strong>Layer - 系统过滤</strong><br>  规则参与: 你参与哪些规则</li>
+</ul>
+<h3 id="优先用-CompareTag"><a href="#优先用-CompareTag" class="headerlink" title="[优先用 CompareTag ]"></a>[优先用 <code>CompareTag</code> ]</h3><p>显式写法, 语义明确, 可读性强</p>
+<hr>
+<h2 id="获取组件"><a href="#获取组件" class="headerlink" title="获取组件"></a>获取组件</h2><p><code>GameObject</code> 和 <code>Component</code> 都提供组件查询接口 - <strong>对象&#x2F;层级功能存在性判断</strong></p>
+<ul>
+<li><code>GetComponent&lt;T&gt;()</code> - 不存在返回<code>null</code></li>
+<li><code>GetComponentInChildren&lt;T&gt;()</code> - 不存在返回<code>null</code></li>
+<li><code>GetComponentInParent&lt;T&gt;()</code> - 不存在返回<code>null</code></li>
+<li><code>TryGetComponent&lt;T&gt;(out T component)</code></li>
+</ul>
+<h3 id="GetComponent-问题"><a href="#GetComponent-问题" class="headerlink" title="[ GetComponent 问题]"></a>[ <code>GetComponent</code> 问题]</h3><ul>
+<li><p>依赖层级搜索和全局查找 - 组件引用依赖关系不显式 &#x2F;&#x2F;?</p>
+</li>
+<li><p>频繁调用, 额外开销, 维护成本</p>
+</li>
+</ul>
+<h3 id="TryGetComponent-作用-存在性判断-结果"><a href="#TryGetComponent-作用-存在性判断-结果" class="headerlink" title="[ TryGetComponent 作用] 存在性判断 + 结果"></a>[ <code>TryGetComponent</code> 作用] 存在性判断 + 结果</h3><figure class="highlight c#"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span>(TryGetComponent&lt;Rigidbody&gt;(<span class="keyword">out</span> <span class="keyword">var</span> rb))</span><br><span class="line">&#123;</span><br><span class="line">	rb.velocity = Vector3.zero;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>作用</strong><ol>
+<li>语义: 尝试获取</li>
+<li><strong>可选依赖</strong> - 存在性判断和结果绑定在一起 (?)</li>
+<li>代码意图更明确</li>
+<li><code>TryGetComponent&lt;T&gt;</code> 在请求的组件不存在时，不会像 <code>GetComponent&lt;T&gt;</code> 那样在 Editor 中产生额外分配(?)</li>
+</ol>
+</li>
+</ul>
+<h3 id="问题-依赖关系-性能"><a href="#问题-依赖关系-性能" class="headerlink" title="[问题] 依赖关系 | 性能"></a>[问题] 依赖关系 | 性能</h3><ul>
+<li><strong>为什么依赖关系比性能更容易发生问题</strong><br>  1.性能问题通常要在高频调用、热路径里才明显暴露<br>  2.但依赖不显式的问题，只要有人改了预制体结构、改了挂载方式、改了层级，就可能立刻在运行时变成 null<br>  3.也就是说，维护风险比性能风险更早、更常见    </li>
+<li><strong>依赖不显式问题</strong><br>  1.无法明确得知脚本依赖的组件和层级结构: 需要去阅读代码<br>  2.对象&#x2F;预制体层级关系,组件挂载方式改变, 可能获取组件失效, 运行时null<br>  3.因此排错成本高, 维护成本高</li>
+<li><strong>依赖显式</strong><br>  1.Inspector拖动<br>  2.脚本里[RequireComponent(typeof())]</li>
+<li><strong>脚本强依赖组件</strong><br>  1.用 <code>[RequireComponent(typeof(...))]</code> 明确声明强依赖<br>  2.在 <code>Awake</code> 或初始化阶段用 <code>GetComponent&lt;T&gt;()</code> 获取并缓存引用<br>  3.把每帧现查组件 -&gt; <strong>初始化一次，后续直接使用缓存</strong></li>
+<li><strong>获取组件</strong><br>1.<strong>编辑阶段</strong>就能<strong>确定的跨对象</strong>依赖：优先 Inspector 拖引用<br>2.<strong>运行时生成</strong>但<strong>归属关系明确</strong>的依赖：优先初始化&#x2F;绑定接口传入<br>3.**同对象强依赖：**RequireComponent + Awake 里 GetComponent<br>4.<strong>同对象可选依赖：<strong>TryGetComponent<br>5.<strong>层级范围明确</strong>且</strong>契约稳定</strong>时：再考虑 GetComponentInParent&#x2F;Children<br>6.全局 Find &#x2F; Tag 查找：只做兜底，不做默认首选</li>
+</ul>
+<hr>
+<h2 id="动态增删组件"><a href="#动态增删组件" class="headerlink" title="动态增删组件"></a>动态增删组件</h2><p><code>GameObject</code> 和 <code>Component</code> 都提供组件添加接口 <code>AddComponent&lt;T&gt;()</code></p>
+<ul>
+<li><strong>对象能力运行时可扩展</strong><br>  不是编译时固定</li>
+</ul>
+<h3 id="Object-Destroy"><a href="#Object-Destroy" class="headerlink" title="[ Object.Destroy ]"></a>[ <code>Object.Destroy</code> ]</h3><ol>
+<li>删除组件 - 删功能组件</li>
+<li>删除整个<code>GameObject</code> - 删游戏实体</li>
+</ol>
+<hr>
+<h2 id="Transform应用"><a href="#Transform应用" class="headerlink" title="Transform应用"></a>Transform应用</h2><ul>
+<li><p>挂点</p>
+</li>
+<li><p>跟随</p>
+</li>
+<li><p>对象池复位</p>
+<ol>
+<li>设置父节点</li>
+<li>归零局部坐标</li>
+<li>重置局部旋转, 缩放</li>
+<li>关闭根对象 &#x2F;&#x2F;?</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p>[对象池回收的本质] 切换旧父节点关系 - 回到稳定父节点 - 局部状态复位</p>
+<p>​	是把对象从“<strong>上一轮业务上下文</strong>”恢复成“<strong>可再次复用的标准初始状态</strong>”</p>
+<p>​	所以要先挂回<strong>稳定父节点</strong>，再把<strong>局部位置、局部旋转、局部缩放复位</strong></p>
+<p>​	最后 <strong>SetActive(false)</strong> 让它退出当前场景有效状态。</p>
+</blockquote>
+<ul>
+<li><p><strong>受击盒回溯到完整实体</strong></p>
+<ol>
+<li><code>transform.root</code> 回溯到完整实体</li>
+<li>受击盒挂载脚本, 脚本存储完整实体</li>
+</ol>
+<blockquote>
+<p>[通过 collider.transform.root 回溯]</p>
+<ol>
+<li>依赖层级搜索</li>
+<li>每次命中都要做一次回溯&#x2F;再取组件</li>
+</ol>
+<p>[HurtBox 上缓存 owner&#x2F;health 引用]</p>
+<ol>
+<li>不依赖层级搜索</li>
+<li>需要为每个子节点挂HurtBox, 并且缓存owner&#x2F;health 引用<br>结构简单时，root 可以先用<br>系统复杂、受击盒多、业务归属要求强时，HurtBox.owner 往往更稳</li>
+</ol>
+</blockquote>
+</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/05/06/Unity/%E8%84%9A%E6%9C%AC%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" rel="prev" title="脚本生命周期">
+                  <i class="fa fa-angle-left"></i> 脚本生命周期
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/05/09/C++Primer/13-%E6%8B%B7%E8%B4%9D%E6%8E%A7%E5%88%B6/" rel="next" title="13-拷贝控制">
+                  13-拷贝控制 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">buguowen</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
