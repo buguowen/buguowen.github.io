@@ -37,7 +37,6 @@
       --log: #FFD600;
       --log-light: #FFF066;
       --log-dark: #D98200;
-      --hm-empty: #EAE8E0;
     }
   </style>
   
@@ -45,13 +44,20 @@
 <body>
   <div class="sl-shell">
     <aside class="sl-sidebar" aria-label="站点侧边栏">
-      <a class="sl-plaque" href="/">
-        <h1 class="sl-plaque-title">STUDY &amp; LOGS</h1>
-        <div class="sl-plaque-sub">// 个人记录本</div>
-        <svg class="sl-plaque-spark" viewBox="0 0 28 28" aria-hidden="true">
-          <path d="M14 2 L17.4 10.6 L26 14 L17.4 17.4 L14 26 L10.6 17.4 L2 14 L10.6 10.6 Z" fill="#FFD600" stroke="#0D0D12" stroke-width="2.2" stroke-linejoin="miter"/>
+      <div class="sl-plaque-wrap">
+        <svg class="sl-plaque-burst" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 L27.5 16.5 L40 9 L32 21.5 L45 25 L31.5 28.5 L38 41 L26 33 L22 45 L19 32 L7 37 L15 26 L3 22 L16.5 19 L11 7 L21.5 16 Z" fill="#FFD600" stroke="#0D0D12" stroke-width="2.2" stroke-linejoin="miter"/>
         </svg>
-      </a>
+        <a class="sl-plaque" href="/">
+          <h1 class="sl-plaque-inner">
+            <span>STUDY &amp; LOGS</span>
+            <span class="sl-plaque-sub">// 个人记录本</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M9.5 1 L3 9.2 L7.6 9.2 L6.4 15 L13 6.8 L8.4 6.8 Z" fill="#FFD600" stroke="#0D0D12" stroke-width="1.3" stroke-linejoin="miter"/>
+            </svg>
+          </h1>
+        </a>
+      </div>
 
       
         <a class="sl-back-home" href="/">← 返回工作台首页</a>
@@ -61,40 +67,38 @@
 <section class="sl-card sl-profile-card" aria-label="个人档案">
   <div class="sl-profile-top">
     <div class="sl-avatar-box">
-      <img src="/img/avatar.png" alt="Inertp" width="64" height="64">
+      <img src="/img/avatar.png" alt="Inertp" width="68" height="68">
     </div>
     <div class="sl-profile-meta">
-      <div class="sl-profile-name-row">
-        <h2 class="sl-profile-name">Inertp</h2>
-        
-          <span class="sl-status-badge">
-            <span class="sl-status-dot" aria-hidden="true"></span>
-            <span>活跃中</span>
-          </span>
-        
-      </div>
+      <h2 class="sl-profile-name">Inertp</h2>
       
         <p class="sl-profile-tagline">代码 · 游戏开发 · 绘图 · 音游</p>
       
+      
+        <span class="sl-status-badge">
+          <span class="sl-status-dot" aria-hidden="true"></span>
+          <span>活跃中</span>
+        </span>
+      
     </div>
   </div>
 
-  <hr class="sl-divider">
-
-  <div class="sl-readme-head">
-    <span class="sl-mini-label">Mini README</span>
-    <a class="sl-readme-link" href="/about/">完整版 →</a>
-  </div>
-
-  
-    <div class="sl-bio">
-      
-        <p>记录系统学习、离散感想与日常点滴。</p>
-      
-        <p>写下的每一行和每一件小事都算数。</p>
-      
+  <div class="sl-readme-box">
+    <div class="sl-readme-head">
+      <span class="sl-mini-label">Mini README</span>
+      <a class="sl-readme-link" href="/about/">完整版 →</a>
     </div>
-  
+
+    
+      <div class="sl-bio">
+        
+          <p>记录系统学习、离散感想与日常点滴。</p>
+        
+          <p>写下的每一行和每一件小事都算数。</p>
+        
+      </div>
+    
+  </div>
 
   
     <div class="sl-links-head">
@@ -143,27 +147,39 @@
 </section>
 
       
-<section class="sl-card sl-stats-card" aria-label="记录统计">
-  <div class="sl-stats-head">
-    <span class="sl-mini-label">记录统计 // STATS</span>
+<section class="sl-panel sl-stats-panel" aria-label="记录统计">
+  <svg class="sl-panel-star" viewBox="0 0 28 28" aria-hidden="true">
+    <path d="M14 2 L17.4 10.6 L26 14 L17.4 17.4 L14 26 L10.6 17.4 L2 14 L10.6 10.6 Z" fill="#FFD600" stroke="#0D0D12" stroke-width="2.2" stroke-linejoin="miter"/>
+  </svg>
+
+  <div class="sl-panel-head">
+    <div class="sl-panel-tab-clip">
+      <div class="sl-panel-tab sl-panel-tab--white">
+        <svg class="sl-panel-tab-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="1.5" y="9" width="3" height="5.5" fill="#00B4FF" stroke="#0D0D12" stroke-width="1.2"/>
+          <rect x="6.5" y="5.5" width="3" height="9" fill="#12E289" stroke="#0D0D12" stroke-width="1.2"/>
+          <rect x="11.5" y="2" width="3" height="12.5" fill="#FF2E88" stroke="#0D0D12" stroke-width="1.2"/>
+        </svg>
+        <span>记录统计 // STATS</span>
+      </div>
+    </div>
   </div>
-  <div class="sl-stats-grid">
-    <a class="sl-stat-tile sl-stat-tile--study" href="/study/">
-      <span class="sl-stat-label">学习笔记</span>
-      <span class="sl-stat-value">0<span class="sl-stat-unit">篇</span></span>
-    </a>
-    <a class="sl-stat-tile sl-stat-tile--thought" href="/thoughts/">
-      <span class="sl-stat-label">随手感想</span>
-      <span class="sl-stat-value">0<span class="sl-stat-unit">条</span></span>
-    </a>
-    <a class="sl-stat-tile sl-stat-tile--log" href="/logs/">
-      <span class="sl-stat-label">日常记录</span>
-      <span class="sl-stat-value">0<span class="sl-stat-unit">天</span></span>
-    </a>
-    <a class="sl-stat-tile sl-stat-tile--all" href="/archives/">
-      <span class="sl-stat-label">全年活跃</span>
-      <span class="sl-stat-value">0<span class="sl-stat-unit">天</span></span>
-    </a>
+
+  <div class="sl-stats-body">
+    <div class="sl-stats-grid">
+      <a class="sl-stat-tile sl-stat-tile--study" href="/study/">
+        <span>学习笔记: 0 篇</span>
+      </a>
+      <a class="sl-stat-tile sl-stat-tile--thought" href="/thoughts/">
+        <span>随手感想: 0 条</span>
+      </a>
+      <a class="sl-stat-tile sl-stat-tile--log" href="/logs/">
+        <span>日常记录: 0 天</span>
+      </a>
+      <a class="sl-stat-tile sl-stat-tile--all" href="/archives/">
+        <span>全年活跃: 0 天</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -183,23 +199,26 @@
       <div class="sl-main-inner">
         
 
-<section aria-label="随手感想频道">
-  <div class="sl-section-head">
-    <div class="sl-skew-banner sl-skew-banner--thought">
-      <span>随手感想 // THOUGHTS · 0 条</span>
-    </div>
-    <div class="sl-section-hatch" aria-hidden="true"></div>
-  </div>
-
-  
-    <div class="sl-empty-card">
-      <h3 class="sl-empty-title">暂无随手感想</h3>
-      <p class="sl-empty-desc">随手感想支持短文本甚至无标题直出，使用以下命令新建第一条：</p>
-      <div class="sl-empty-cmds">
-        <code class="sl-empty-cmd">hexo new thought "一条简短灵感"</code>
+<section class="sl-panel" aria-label="随手感想频道">
+  <div class="sl-panel-head">
+    <div class="sl-panel-tab-clip">
+      <div class="sl-panel-tab sl-panel-tab--thought">
+        <span>随手感想 // THOUGHTS · 0 条</span>
       </div>
     </div>
-  
+  </div>
+
+  <div class="sl-panel-body">
+    
+      <div class="sl-empty-inline">
+        <h3 class="sl-empty-title">暂无随手感想</h3>
+        <p class="sl-empty-desc">随手感想支持短文本甚至无标题直出，使用以下命令新建第一条：</p>
+        <div class="sl-empty-cmds">
+          <code class="sl-empty-cmd">npx hexo new thought "一条简短灵感"</code>
+        </div>
+      </div>
+    
+  </div>
 </section>
 
       </div>

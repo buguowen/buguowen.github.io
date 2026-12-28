@@ -1,104 +1,95 @@
 /* ==========================================================================
-   Study & Logs — Activity Heatmap (Flat Pure-Color Levels, No Gradients)
+   Study & Logs — Activity Heatmap (Fused Panel Tab + Joined Color Tabs)
    ========================================================================== */
 
-.sl-heatmap-card {
-  padding: 16px 18px 15px;
+.sl-heatmap-panel .sl-panel-tab {
+  font-size: 15px;
+  padding: 8px 22px 8px 14px;
 }
 
-.sl-hm-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.sl-hm-title-group {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sl-hm-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 16px;
-  letter-spacing: 0.01em;
-}
-
-.sl-hm-summary {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--muted);
+.sl-hm-summary-inline {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--ink);
 }
 
 .sl-hm-controls {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .sl-hm-year-select {
   padding: 4px 8px;
   border: 2px solid var(--ink);
-  background: var(--paper);
+  background: var(--paper-inset);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 800;
-  margin-right: 4px;
 }
 
+/* Joined 4-color segmented bar matching reference */
 .sl-hm-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--ink);
+  gap: 2px;
 }
 
 .sl-hm-tab {
-  padding: 5px 10px;
-  border: 2px solid var(--ink);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.2;
-  box-shadow: 2px 2px 0 var(--ink);
-  transition: transform 0.1s ease, background-color 0.1s ease;
+  position: relative;
+  padding: 5px 11px;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.25;
+  opacity: 0.78;
+  transition: opacity 0.1s ease, filter 0.1s ease;
 }
 
 .sl-hm-tab:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 1;
 }
 
-.sl-hm-tab[data-mode="all"].is-active {
+.sl-hm-tab[data-mode="all"] {
   background: var(--all);
   color: var(--ink);
 }
 
-.sl-hm-tab[data-mode="study"].is-active {
+.sl-hm-tab[data-mode="study"] {
   background: var(--study);
   color: var(--ink);
 }
 
-.sl-hm-tab[data-mode="thought"].is-active {
+.sl-hm-tab[data-mode="thought"] {
   background: var(--thought);
   color: #FFFFFF;
 }
 
-.sl-hm-tab[data-mode="log"].is-active {
+.sl-hm-tab[data-mode="log"] {
   background: var(--log);
   color: var(--ink);
 }
 
-/* Scrollable Container (Prevents Mobile Overflow) */
+.sl-hm-tab.is-active {
+  opacity: 1;
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+.sl-hm-tab[data-mode="thought"].is-active {
+  box-shadow: inset 0 -3px 0 #FFFFFF;
+}
+
+/* Heatmap Grid Area */
+.sl-hm-body {
+  padding: 14px 18px 14px;
+}
+
 .sl-hm-scroll {
   overflow-x: auto;
   padding-bottom: 6px;
@@ -110,7 +101,7 @@
 }
 
 .sl-hm-scroll::-webkit-scrollbar-track {
-  background: var(--paper);
+  background: var(--paper-inset);
   border-top: 1.5px solid var(--ink);
 }
 
@@ -122,7 +113,7 @@
   --hm-cell: 14px;
   --hm-gap: 3px;
   display: inline-grid;
-  grid-template-columns: 24px auto;
+  grid-template-columns: 22px auto;
   grid-template-rows: 20px auto;
   column-gap: 6px;
   row-gap: 5px;
@@ -140,9 +131,9 @@
 .sl-hm-month-label {
   position: absolute;
   top: 2px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
   user-select: none;
@@ -161,9 +152,9 @@
 }
 
 .sl-hm-weekday {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--muted);
   line-height: 1;
   user-select: none;
@@ -199,7 +190,7 @@
 
 .sl-hm-cell:not(.is-outside):hover {
   border-color: var(--ink);
-  transform: scale(1.15);
+  transform: scale(1.16);
   z-index: 2;
   position: relative;
 }
@@ -295,9 +286,9 @@
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  font-family: var(--font-mono);
+  gap: 7px;
+  margin-top: 8px;
+  font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
@@ -316,21 +307,21 @@
   display: inline-block;
 }
 
-/* Floating Hover Tooltip */
+/* Floating Hover Tooltip (Crisp White Speech Card Matching Reference) */
 .sl-hm-tooltip {
   position: fixed;
   z-index: 600;
   pointer-events: none;
   max-width: 280px;
-  padding: 7px 10px;
-  background: var(--ink);
-  color: #FFFFFF;
+  padding: 8px 11px;
+  background: var(--surface);
+  color: var(--ink);
   border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--study);
-  font-family: var(--font-mono);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-weight: 800;
+  line-height: 1.45;
 }
 
 .sl-hm-tooltip[hidden] {
@@ -341,7 +332,7 @@
 .sl-hm-detail {
   margin-top: 12px;
   padding: 12px 14px;
-  background: var(--paper);
+  background: var(--paper-inset);
   border: var(--border-thin);
   box-shadow: var(--shadow-sm);
 }
@@ -407,4 +398,16 @@
   margin: 0;
   font-size: 12.5px;
   color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .sl-hm-body {
+    padding: 12px 12px 13px;
+  }
+
+  .sl-hm-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

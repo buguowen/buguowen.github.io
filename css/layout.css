@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Study & Logs — Workbench Shell, Sidebar, Home Columns, Channels & Search
+   Study & Logs — Workbench Shell, Sidebar, Home Panels, Channels & Search
    ========================================================================== */
 
 .sl-shell {
@@ -16,11 +16,11 @@
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  padding: 20px 18px 24px;
-  border-right: 3px solid var(--ink);
+  padding: 22px 18px 20px;
+  border-right: 2.5px solid var(--ink);
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(13, 13, 18, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(rgba(13, 13, 18, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -34,55 +34,69 @@
   background: var(--ink);
 }
 
-/* 1. Site Title Plaque */
+/* 1. Site Title Plaque (Single-line skewed banner + starburst corner) */
+.sl-plaque-wrap {
+  position: relative;
+  padding: 6px 8px 4px 4px;
+}
+
+.sl-plaque-burst {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .sl-plaque {
   position: relative;
-  display: block;
-  padding: 14px 16px 13px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
   background: var(--surface);
   border: var(--border);
-  box-shadow: var(--shadow-hard);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: skewX(-10deg);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .sl-plaque:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 var(--ink);
+  transform: skewX(-10deg) translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
-.sl-plaque-title {
+.sl-plaque-inner {
+  transform: skewX(10deg);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
   font-style: italic;
-  font-size: 20px;
-  line-height: 1.15;
+  font-size: 16px;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--ink);
-  padding-right: 28px;
+  white-space: nowrap;
 }
 
 .sl-plaque-sub {
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-
-.sl-plaque-spark {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
-  pointer-events: none;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--ink);
 }
 
 /* 2. Profile & Mini README Card */
 .sl-profile-card {
-  padding: 15px;
+  padding: 16px 15px 15px;
 }
 
 .sl-profile-top {
@@ -92,8 +106,8 @@
 }
 
 .sl-avatar-box {
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
   border: var(--border);
   box-shadow: var(--shadow-sm);
@@ -112,55 +126,51 @@
   flex: 1;
 }
 
-.sl-profile-name-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .sl-profile-name {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 18px;
-  line-height: 1.2;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.sl-profile-tagline {
+  margin: 4px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .sl-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 7px;
-  background: var(--all);
-  border: 2px solid var(--ink);
+  padding: 2px 9px;
+  background: var(--status-bg);
+  border: 1.5px solid #B7F0CF;
   font-size: 11px;
   font-weight: 800;
-  line-height: 1.2;
-  color: var(--ink);
+  line-height: 1.3;
+  color: var(--status-fg);
 }
 
 .sl-status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--all);
   display: inline-block;
 }
 
-.sl-profile-tagline {
-  margin: 5px 0 0;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-
-.sl-divider {
-  border: 0;
-  border-top: 2px solid var(--ink);
-  margin: 13px 0;
+/* Mini README Inset Box */
+.sl-readme-box {
+  margin: 14px 0;
+  padding: 11px 12px;
+  background: var(--paper-inset);
+  border: 1.5px solid #E2DFD5;
 }
 
 .sl-readme-head {
@@ -172,11 +182,10 @@
 }
 
 .sl-mini-label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -184,10 +193,10 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  background: var(--paper);
+  background: var(--surface);
   border: 2px solid var(--ink);
   box-shadow: var(--shadow-xs);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   line-height: 1.3;
   transition: transform 0.1s ease, background-color 0.1s ease;
@@ -200,13 +209,13 @@
 
 .sl-bio {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 .sl-bio p {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
 }
 
 .sl-bio p:last-child {
@@ -214,26 +223,27 @@
 }
 
 .sl-links-head {
-  margin: 13px 0 8px;
+  margin: 0 0 9px;
 }
 
 .sl-links-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 9px;
 }
 
 .sl-ext-btn {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 5px;
   padding: 7px 9px;
   border: var(--border-thin);
   box-shadow: var(--shadow-sm);
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -272,16 +282,14 @@
   color: var(--ink);
 }
 
-/* 3. Stats Card */
-.sl-stats-card {
-  padding: 14px 15px 15px;
+/* 3. Stats Panel (Fused top-left tab + top-right star + single-line 2x2 pills) */
+.sl-stats-panel .sl-panel-tab {
+  font-size: 13.5px;
+  padding: 6px 16px 6px 12px;
 }
 
-.sl-stats-head {
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.sl-stats-body {
+  padding: 13px 12px 14px;
 }
 
 .sl-stats-grid {
@@ -292,11 +300,17 @@
 
 .sl-stat-tile {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 9px 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 6px;
   border: var(--border-thin);
   box-shadow: var(--shadow-xs);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -325,26 +339,6 @@
   color: var(--ink);
 }
 
-.sl-stat-label {
-  font-size: 11.5px;
-  font-weight: 800;
-  opacity: 0.92;
-}
-
-.sl-stat-value {
-  margin-top: 3px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 18px;
-  line-height: 1.15;
-}
-
-.sl-stat-unit {
-  font-size: 12px;
-  font-weight: 800;
-  margin-left: 2px;
-}
-
 /* 4. Sidebar Quick Nav & Search */
 .sl-quick-nav {
   display: grid;
@@ -358,7 +352,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 8px 8px;
+  padding: 7px 8px;
   background: var(--surface);
   border: var(--border-thin);
   box-shadow: var(--shadow-sm);
@@ -391,7 +385,7 @@
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -420,45 +414,37 @@
 .sl-main {
   flex: 1;
   min-width: 0;
-  padding: 24px 32px 52px;
+  padding: 22px 28px 48px;
 }
 
 .sl-main-inner {
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
-/* Home Dual Columns (1fr : 1.15fr) */
+/* Home Dual Columns (1fr : 1.15fr) — Two Large Unified Panel Cards */
 .sl-home-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 24px;
-  margin-top: 24px;
-  align-items: start;
+  gap: 22px;
+  margin-top: 22px;
+  align-items: stretch;
 }
 
-.sl-col {
+.sl-home-panel {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
-/* ---------- Study Category Tree (<details>) ---------- */
-.sl-tree-card {
-  padding: 14px 16px;
-}
-
-.sl-tree-header {
+.sl-home-panel .sl-panel-body {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 10px;
-  margin-bottom: 8px;
-  border-bottom: 2px solid var(--ink);
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
 }
 
+/* ---------- Study Category Tree (Clean Inline Tree Inside Left Panel) ---------- */
 .sl-tree-list {
   list-style: none;
   margin: 0;
@@ -466,28 +452,27 @@
 }
 
 .sl-tree-list .sl-tree-list {
-  margin-left: 14px;
-  padding-left: 12px;
-  border-left: 2px solid var(--ink);
-  margin-top: 4px;
+  margin-left: 16px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line-soft);
+  margin-top: 3px;
 }
 
 .sl-tree-node {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .sl-tree-details > summary {
   list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 5px 8px;
+  gap: 7px;
+  padding: 4px 6px;
   cursor: pointer;
   font-weight: 800;
-  font-size: 13.5px;
-  border: 1.5px solid transparent;
-  transition: background-color 0.1s ease, border-color 0.1s ease;
+  font-size: 14px;
+  color: var(--ink);
+  transition: background-color 0.1s ease;
 }
 
 .sl-tree-details > summary::-webkit-details-marker {
@@ -495,24 +480,15 @@
 }
 
 .sl-tree-details > summary:hover {
-  background: var(--study-light);
-  border-color: var(--ink);
-}
-
-.sl-tree-folder {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
+  background: var(--paper-inset);
 }
 
 .sl-tree-caret {
   display: inline-block;
-  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 900;
-  width: 14px;
+  width: 12px;
   text-align: center;
+  color: var(--ink);
   transition: transform 0.12s ease;
 }
 
@@ -520,26 +496,20 @@
   transform: rotate(90deg);
 }
 
-.sl-tree-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 1px 6px;
-  background: var(--study);
-  border: 1.5px solid var(--ink);
-  color: var(--ink);
-  flex-shrink: 0;
+.sl-tree-count-inline {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .sl-tree-posts {
   list-style: none;
-  margin: 4px 0 6px 14px;
-  padding: 0 0 0 12px;
-  border-left: 2px dashed var(--muted);
+  margin: 2px 0 6px 20px;
+  padding: 0;
 }
 
 .sl-tree-post-item {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .sl-tree-post-link {
@@ -547,16 +517,28 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  padding: 3px 6px;
+  padding: 2px 6px;
   font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
+}
+
+.sl-tree-post-link::before {
+  content: "•";
   color: var(--ink);
+  margin-right: 6px;
+}
+
+.sl-tree-post-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .sl-tree-post-link:hover {
-  background: var(--paper);
+  color: var(--ink);
+  background: var(--paper-inset);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
 }
 
 .sl-tree-post-date {
@@ -566,15 +548,18 @@
   flex-shrink: 0;
 }
 
-/* ---------- Study Note Card ---------- */
-.sl-study-card {
+/* ---------- Inner Study Note Card (Nested Inside Left Panel) ---------- */
+.sl-inner-card {
+  background: var(--surface);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.sl-study-card:hover {
+.sl-inner-card:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .sl-card-topbar {
@@ -582,17 +567,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 14px;
-  border-bottom: var(--border);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  padding: 6px 13px;
+  border-bottom: var(--border-thin);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
   line-height: 1.3;
 }
 
 .sl-card-topbar--study {
   background: var(--study);
   color: var(--ink);
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 .sl-card-topbar--log {
@@ -606,28 +595,28 @@
 }
 
 .sl-card-body {
-  padding: 14px 16px 15px;
+  padding: 13px 14px 14px;
 }
 
 .sl-card-title {
-  margin: 0 0 8px;
+  margin: 0 0 7px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 18px;
-  line-height: 1.3;
+  font-size: 17px;
+  line-height: 1.32;
   letter-spacing: -0.01em;
 }
 
 .sl-card-title a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 2.5px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
 .sl-card-excerpt {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--muted);
   word-break: break-word;
 }
@@ -638,7 +627,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 11px;
 }
 
 .sl-chip-group {
@@ -647,17 +636,13 @@
   gap: 6px;
 }
 
-/* Compact Collapsible Study Rows */
+/* Compact Collapsible Study Rows Inside Panel */
 .sl-compact-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.sl-compact-row {
-  background: var(--surface);
-  border: var(--border-thin);
-  box-shadow: var(--shadow-sm);
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1.5px solid var(--line-soft);
 }
 
 .sl-compact-row > summary {
@@ -666,10 +651,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 12px;
+  padding: 5px 6px;
   cursor: pointer;
-  font-weight: 800;
-  font-size: 13.5px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
 }
 
 .sl-compact-row > summary::-webkit-details-marker {
@@ -677,42 +663,30 @@
 }
 
 .sl-compact-row > summary:hover {
-  background: var(--study-light);
+  background: var(--paper-inset);
 }
 
 .sl-compact-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
 }
 
-.sl-compact-dot {
-  width: 9px;
-  height: 9px;
-  background: var(--study);
-  border: 2px solid var(--ink);
-  flex-shrink: 0;
-}
-
 .sl-compact-body {
-  padding: 10px 12px 12px;
-  border-top: 2px solid var(--ink);
-  background: var(--paper);
-  font-size: 13px;
+  padding: 8px 10px 10px 18px;
+  background: var(--paper-inset);
+  border-left: 3px solid var(--study);
+  font-size: 12.5px;
   color: var(--muted);
+  margin-top: 2px;
 }
 
 .sl-compact-body p {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
-/* ---------- Daily Log Card ---------- */
-.sl-log-card {
-  position: relative;
-  overflow: hidden;
-}
-
+/* ---------- Daily Log Card (Nested Inside Right Panel) ---------- */
 .sl-log-fields {
   display: flex;
   flex-direction: column;
@@ -722,21 +696,18 @@
 .sl-log-row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 1.55;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.58;
 }
 
 .sl-log-key {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 900;
-  padding: 1px 6px;
-  background: var(--log-light);
-  border: 1.5px solid var(--ink);
   color: var(--ink);
   flex-shrink: 0;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .sl-log-val {
@@ -745,8 +716,8 @@
 }
 
 .sl-log-note {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
   border-top: 1.5px dashed var(--line-soft);
   font-size: 13.5px;
   line-height: 1.65;
@@ -766,28 +737,27 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
+/* Yellow-filled skewed LOG #N badge matching reference */
 .sl-log-stamp {
   display: inline-block;
-  padding: 3px 9px;
-  background: var(--ink);
-  color: var(--log);
+  padding: 2px 10px;
+  background: var(--log);
+  color: var(--ink);
   border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.04em;
-  transform: rotate(-3.5deg);
+  font-style: italic;
+  letter-spacing: 0.03em;
+  transform: skewX(-12deg);
   flex-shrink: 0;
 }
 
 /* ---------- Thought Card ---------- */
-.sl-thought-card {
-  overflow: hidden;
-}
-
 .sl-thought-title {
   margin: 0 0 6px;
   font-family: var(--font-display);
@@ -797,8 +767,8 @@
 }
 
 .sl-thought-content {
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.72;
   color: var(--ink);
   word-break: break-word;
 }
@@ -811,25 +781,25 @@
   margin-bottom: 0;
 }
 
-/* ---------- Empty State Card ---------- */
-.sl-empty-card {
-  padding: 18px 18px;
-  background: var(--surface);
-  border: var(--border);
-  box-shadow: var(--shadow-hard);
+/* ---------- Clean Empty State Inside Panel ---------- */
+.sl-empty-inline {
+  padding: 14px 14px;
+  background: var(--paper-inset);
+  border: 1.5px dashed var(--muted);
 }
 
 .sl-empty-title {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .sl-empty-desc {
   margin: 0 0 10px;
   font-size: 13px;
   color: var(--muted);
+  line-height: 1.55;
 }
 
 .sl-empty-cmds {
@@ -841,8 +811,8 @@
 .sl-empty-cmd {
   display: block;
   padding: 6px 10px;
-  background: var(--paper);
-  border: 2px solid var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -850,30 +820,21 @@
 }
 
 /* ---------- Channel Pages & Archives Filter Workbench ---------- */
-.sl-page-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
 .sl-channel-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .sl-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .sl-filter-panel {
-  padding: 16px 18px;
-  margin-bottom: 20px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -891,14 +852,14 @@
   font-size: 12px;
   font-weight: 900;
   color: var(--muted);
-  min-width: 48px;
+  min-width: 44px;
 }
 
 .sl-filter-input {
   flex: 1;
   min-width: 200px;
   padding: 8px 12px;
-  background: var(--paper);
+  background: var(--paper-inset);
   border: var(--border-thin);
   font-size: 14px;
   font-weight: 600;
@@ -906,7 +867,7 @@
 
 .sl-filter-select {
   padding: 7px 10px;
-  background: var(--paper);
+  background: var(--paper-inset);
   border: var(--border-thin);
   font-size: 13px;
   font-weight: 700;
@@ -959,7 +920,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 800;
@@ -969,16 +930,16 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 13px 16px;
+  padding: 13px 15px;
   background: var(--surface);
-  border: var(--border);
+  border: var(--border-thin);
   box-shadow: var(--shadow-sm);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .sl-archive-item:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .sl-archive-meta {
@@ -1095,7 +1056,7 @@
 .sl-search-hit {
   display: block;
   padding: 10px 12px;
-  background: var(--paper);
+  background: var(--paper-inset);
   border: 2px solid var(--ink);
   transition: background-color 0.1s ease, transform 0.1s ease;
 }
@@ -1134,7 +1095,7 @@
   justify-content: space-between;
   padding: 8px 14px;
   border-top: 2px solid var(--ink);
-  background: var(--paper);
+  background: var(--paper-inset);
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--muted);
@@ -1153,17 +1114,17 @@
     height: auto;
     overflow-y: visible;
     border-right: none;
-    border-bottom: 3px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
     padding: 16px 16px 20px;
   }
 
   .sl-main {
-    padding: 20px 16px 40px;
+    padding: 18px 16px 40px;
   }
 
   .sl-home-columns {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 20px;
     margin-top: 20px;
   }
 
@@ -1173,20 +1134,18 @@
 }
 
 @media (max-width: 480px) {
-  .sl-plaque-title {
-    font-size: 18px;
+  .sl-panel-tab {
+    font-size: 13.5px;
+    padding: 7px 14px 7px 10px;
+    white-space: normal;
   }
 
-  .sl-skew-banner {
-    padding: 6px 12px 6px 11px;
+  .sl-panel-head-right {
+    padding: 4px 12px 0;
   }
 
-  .sl-skew-banner > span {
-    font-size: 13px;
-  }
-
-  .sl-section-hatch {
-    display: none;
+  .sl-panel-body {
+    padding: 14px 13px 15px;
   }
 
   .sl-modal-backdrop {

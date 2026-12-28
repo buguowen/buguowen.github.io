@@ -1,11 +1,13 @@
 /* ==========================================================================
    Study & Logs — Design Tokens & Base Reset
-   Bright paper canvas + high-saturation flat blocks + crisp ink outlines
+   Strictly aligned with reference: warm paper dot grid, fused trapezoid tabs,
+   crisp ink outlines, flat high-saturation blocks, hard zero-blur shadows
    ========================================================================== */
 
 :root {
   /* Surface & Ink */
   --paper: #FAF8F2;
+  --paper-inset: #F3F2EC;
   --surface: #FFFFFF;
   --ink: #0D0D12;
   --muted: #4B4D5A;
@@ -15,6 +17,8 @@
   --all: #12E289;
   --all-light: #7EFFC4;
   --all-dark: #00995C;
+  --status-bg: #DCFCE9;
+  --status-fg: #008A4E;
 
   --study: #00B4FF;
   --study-light: #7CE8FF;
@@ -28,8 +32,8 @@
   --log-light: #FFF066;
   --log-dark: #D98200;
 
-  --hm-empty: #EAE8E0;
-  --hm-empty-border: #D2CFC4;
+  --hm-empty: #F5F4EE;
+  --hm-empty-border: #8B8E9B;
 
   /* Geometry & Hard Shadows */
   --border-w: 2.5px;
@@ -46,7 +50,7 @@
   --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", "SFMono-Regular", monospace;
 
   /* Layout */
-  --sidebar-w: 302px;
+  --sidebar-w: 304px;
 }
 
 *,
@@ -67,8 +71,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   /* Restrained crisp light-gray hard dot matrix */
-  background-image: radial-gradient(rgba(13, 13, 18, 0.11) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(rgba(13, 13, 18, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
   font-family: var(--font-sans);
   line-height: 1.65;
   overflow-x: hidden;
@@ -108,6 +112,131 @@ button {
   border-radius: var(--radius);
 }
 
+/* ==========================================================================
+   Unified Panel + Top-Left Fused Trapezoid Tab (Straight Left, Slashed Right)
+   ========================================================================== */
+.sl-panel {
+  position: relative;
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius);
+}
+
+.sl-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+/* Clip wrapper pins left edge razor-vertical at x=0 while giving right/bottom room for slant & hard shadow */
+.sl-panel-tab-clip {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0 20px 6px 0;
+  margin: 0 0 -4px 0;
+  max-width: 100%;
+}
+
+.sl-panel-tab {
+  --tab-bg: var(--surface);
+  --tab-fg: var(--ink);
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 20px 8px 14px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--tab-fg);
+  white-space: nowrap;
+}
+
+.sl-panel-tab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  right: 0;
+  background: var(--tab-bg);
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: skewX(-16deg);
+  transform-origin: bottom left;
+  z-index: -1;
+  transition: filter 0.1s ease;
+}
+
+a.sl-panel-tab:hover::before {
+  filter: brightness(0.96);
+}
+
+.sl-panel-tab--white {
+  --tab-bg: var(--surface);
+  --tab-fg: var(--ink);
+}
+
+.sl-panel-tab--study {
+  --tab-bg: var(--study);
+  --tab-fg: var(--ink);
+}
+
+.sl-panel-tab--log {
+  --tab-bg: var(--log);
+  --tab-fg: var(--ink);
+}
+
+.sl-panel-tab--thought {
+  --tab-bg: var(--thought);
+  --tab-fg: #FFFFFF;
+}
+
+.sl-panel-tab--all {
+  --tab-bg: var(--all);
+  --tab-fg: var(--ink);
+}
+
+.sl-panel-tab-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sl-panel-head-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px 0 12px;
+  margin-left: auto;
+}
+
+.sl-panel-body {
+  padding: 16px 18px 18px;
+}
+
+.sl-panel-star {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .sl-btn {
   display: inline-flex;
   align-items: center;
@@ -141,11 +270,12 @@ button {
   gap: 4px;
   padding: 2px 8px;
   border: 2px solid var(--ink);
-  background: var(--paper);
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--ink);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
   line-height: 1.35;
   transition: transform 0.1s ease, background-color 0.1s ease;
 }
@@ -155,82 +285,10 @@ button {
   transform: translate(-1px, -1px);
 }
 
-/* Section Skewed Parallelogram Banner + Crisp Diagonal Hatch Decoration */
-.sl-section-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  margin-bottom: 16px;
-}
-
-.sl-skew-banner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px 8px 16px;
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
-  transform: skewX(-11deg);
-  margin-left: 4px;
-  max-width: calc(100% - 8px);
-  flex-shrink: 0;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.sl-skew-banner:hover {
-  transform: skewX(-11deg) translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.sl-skew-banner > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transform: skewX(11deg);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
-.sl-skew-banner--study {
-  background: var(--study);
-  color: var(--ink);
-}
-
-.sl-skew-banner--log {
-  background: var(--log);
-  color: var(--ink);
-}
-
-.sl-skew-banner--thought {
-  background: var(--thought);
-  color: #FFFFFF;
-}
-
-.sl-skew-banner--all {
-  background: var(--all);
-  color: var(--ink);
-}
-
-.sl-section-hatch {
-  flex: 1;
-  height: 14px;
-  min-width: 24px;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  /* Crisp flat SVG diagonal stripes — no soft gradient */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M-2,14 L14,-2 M-6,6 L6,-6 M6,18 L18,6' stroke='%23B8B4A8' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-
 .sl-section-more {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--muted);
   white-space: nowrap;
   padding: 2px 6px;
@@ -240,7 +298,7 @@ button {
 .sl-section-more:hover {
   color: var(--ink);
   border-color: var(--ink);
-  background: var(--surface);
+  background: var(--paper-inset);
 }
 
 .sr-only {
