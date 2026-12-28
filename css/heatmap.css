@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Study & Logs — Activity Heatmap (Flat Pure-Color Levels, No Gradients)
+   ========================================================================== */
+
+.sl-heatmap-card {
+  padding: 16px 18px 15px;
+}
+
+.sl-hm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sl-hm-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sl-hm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.sl-hm-summary {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sl-hm-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sl-hm-year-select {
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.sl-hm-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sl-hm-tab {
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.sl-hm-tab:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.sl-hm-tab[data-mode="all"].is-active {
+  background: var(--all);
+  color: var(--ink);
+}
+
+.sl-hm-tab[data-mode="study"].is-active {
+  background: var(--study);
+  color: var(--ink);
+}
+
+.sl-hm-tab[data-mode="thought"].is-active {
+  background: var(--thought);
+  color: #FFFFFF;
+}
+
+.sl-hm-tab[data-mode="log"].is-active {
+  background: var(--log);
+  color: var(--ink);
+}
+
+/* Scrollable Container (Prevents Mobile Overflow) */
+.sl-hm-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sl-hm-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.sl-hm-scroll::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-top: 1.5px solid var(--ink);
+}
+
+.sl-hm-scroll::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+
+.sl-hm-stage {
+  --hm-cell: 14px;
+  --hm-gap: 3px;
+  display: inline-grid;
+  grid-template-columns: 24px auto;
+  grid-template-rows: 20px auto;
+  column-gap: 6px;
+  row-gap: 5px;
+  min-width: max-content;
+}
+
+/* Month Header Row */
+.sl-hm-months {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  height: 20px;
+}
+
+.sl-hm-month-label {
+  position: absolute;
+  top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Weekday Labels (一 / 三 / 五) */
+.sl-hm-weekdays {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(7, var(--hm-cell));
+  row-gap: var(--hm-gap);
+  align-items: center;
+  justify-items: end;
+  padding-right: 2px;
+}
+
+.sl-hm-weekday {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1;
+  user-select: none;
+}
+
+/* 52-53 Weeks x 7 Days Matrix */
+.sl-hm-grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--hm-cell));
+  grid-auto-columns: var(--hm-cell);
+  gap: var(--hm-gap);
+}
+
+.sl-hm-cell {
+  width: var(--hm-cell);
+  height: var(--hm-cell);
+  padding: 0;
+  margin: 0;
+  border: 1.5px solid var(--hm-empty-border);
+  background: var(--hm-empty);
+  border-radius: 0;
+  display: block;
+  transition: transform 0.08s ease;
+}
+
+.sl-hm-cell.is-outside {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sl-hm-cell:not(.is-outside):hover {
+  border-color: var(--ink);
+  transform: scale(1.15);
+  z-index: 2;
+  position: relative;
+}
+
+.sl-hm-cell.is-selected {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 3;
+  position: relative;
+}
+
+/* Flat Discrete Color Levels per Mode (No Gradients) */
+.sl-hm-cell[data-level="0"],
+.sl-hm-swatch[data-level="0"] {
+  background: var(--hm-empty);
+  border-color: var(--hm-empty-border);
+}
+
+/* Mode: all (Cyan scale by default) & study */
+[data-hm-mode="all"] .sl-hm-cell[data-level="1"],
+[data-hm-mode="all"] .sl-hm-swatch[data-level="1"],
+[data-hm-mode="study"] .sl-hm-cell[data-level="1"],
+[data-hm-mode="study"] .sl-hm-swatch[data-level="1"] {
+  background: var(--study-light);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="all"] .sl-hm-cell[data-level="2"],
+[data-hm-mode="all"] .sl-hm-swatch[data-level="2"],
+[data-hm-mode="study"] .sl-hm-cell[data-level="2"],
+[data-hm-mode="study"] .sl-hm-swatch[data-level="2"] {
+  background: var(--study);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="all"] .sl-hm-cell[data-level="3"],
+[data-hm-mode="all"] .sl-hm-swatch[data-level="3"],
+[data-hm-mode="study"] .sl-hm-cell[data-level="3"],
+[data-hm-mode="study"] .sl-hm-swatch[data-level="3"] {
+  background: var(--study-dark);
+  border-color: var(--ink);
+}
+
+/* Mode: thought (Magenta scale) */
+[data-hm-mode="thought"] .sl-hm-cell[data-level="1"],
+[data-hm-mode="thought"] .sl-hm-swatch[data-level="1"] {
+  background: var(--thought-light);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="thought"] .sl-hm-cell[data-level="2"],
+[data-hm-mode="thought"] .sl-hm-swatch[data-level="2"] {
+  background: var(--thought);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="thought"] .sl-hm-cell[data-level="3"],
+[data-hm-mode="thought"] .sl-hm-swatch[data-level="3"] {
+  background: var(--thought-dark);
+  border-color: var(--ink);
+}
+
+/* Mode: log (Yellow scale) */
+[data-hm-mode="log"] .sl-hm-cell[data-level="1"],
+[data-hm-mode="log"] .sl-hm-swatch[data-level="1"] {
+  background: var(--log-light);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="log"] .sl-hm-cell[data-level="2"],
+[data-hm-mode="log"] .sl-hm-swatch[data-level="2"] {
+  background: var(--log);
+  border-color: var(--ink);
+}
+
+[data-hm-mode="log"] .sl-hm-cell[data-level="3"],
+[data-hm-mode="log"] .sl-hm-swatch[data-level="3"] {
+  background: var(--log-dark);
+  border-color: var(--ink);
+}
+
+/* Level 4 across all modes: Deep Ink Black */
+.sl-hm-cell[data-level="4"],
+.sl-hm-swatch[data-level="4"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Footer Legend */
+.sl-hm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sl-hm-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sl-hm-swatch {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--hm-empty-border);
+  display: inline-block;
+}
+
+/* Floating Hover Tooltip */
+.sl-hm-tooltip {
+  position: fixed;
+  z-index: 600;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 7px 10px;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--study);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sl-hm-tooltip[hidden] {
+  display: none;
+}
+
+/* Clicked Day Detail Drawer/Panel */
+.sl-hm-detail {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+}
+
+.sl-hm-detail[hidden] {
+  display: none;
+}
+
+.sl-hm-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sl-hm-detail-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.sl-hm-detail-close {
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sl-hm-detail-close:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.sl-hm-detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sl-hm-detail-item a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sl-hm-detail-item a:hover {
+  background: var(--log-light);
+}
+
+.sl-hm-detail-empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}

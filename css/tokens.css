@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Study & Logs — Design Tokens & Base Reset
+   Bright paper canvas + high-saturation flat blocks + crisp ink outlines
+   ========================================================================== */
+
+:root {
+  /* Surface & Ink */
+  --paper: #FAF8F2;
+  --surface: #FFFFFF;
+  --ink: #0D0D12;
+  --muted: #4B4D5A;
+  --line-soft: #DCD8CC;
+
+  /* High-Saturation Flat Palette (No Soft Gradients) */
+  --all: #12E289;
+  --all-light: #7EFFC4;
+  --all-dark: #00995C;
+
+  --study: #00B4FF;
+  --study-light: #7CE8FF;
+  --study-dark: #0068D6;
+
+  --thought: #FF2E88;
+  --thought-light: #FF85BD;
+  --thought-dark: #B50055;
+
+  --log: #FFD600;
+  --log-light: #FFF066;
+  --log-dark: #D98200;
+
+  --hm-empty: #EAE8E0;
+  --hm-empty-border: #D2CFC4;
+
+  /* Geometry & Hard Shadows */
+  --border-w: 2.5px;
+  --border: var(--border-w) solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+  --shadow-hard: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-xs: 2px 2px 0 var(--ink);
+  --radius: 0px;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "DIN Alternate", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", "SFMono-Regular", monospace;
+
+  /* Layout */
+  --sidebar-w: 302px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Restrained crisp light-gray hard dot matrix */
+  background-image: radial-gradient(rgba(13, 13, 18, 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--study);
+  outline-offset: 2px;
+}
+
+/* Shared Card Primitives */
+.sl-card {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius);
+}
+
+.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.sl-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sl-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.sl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.sl-chip:hover {
+  background: var(--log);
+  transform: translate(-1px, -1px);
+}
+
+/* Section Skewed Parallelogram Banner + Crisp Diagonal Hatch Decoration */
+.sl-section-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 16px;
+}
+
+.sl-skew-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 16px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transform: skewX(-11deg);
+  margin-left: 4px;
+  max-width: calc(100% - 8px);
+  flex-shrink: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sl-skew-banner:hover {
+  transform: skewX(-11deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sl-skew-banner > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(11deg);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.sl-skew-banner--study {
+  background: var(--study);
+  color: var(--ink);
+}
+
+.sl-skew-banner--log {
+  background: var(--log);
+  color: var(--ink);
+}
+
+.sl-skew-banner--thought {
+  background: var(--thought);
+  color: #FFFFFF;
+}
+
+.sl-skew-banner--all {
+  background: var(--all);
+  color: var(--ink);
+}
+
+.sl-section-hatch {
+  flex: 1;
+  height: 14px;
+  min-width: 24px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  /* Crisp flat SVG diagonal stripes — no soft gradient */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M-2,14 L14,-2 M-6,6 L6,-6 M6,18 L18,6' stroke='%23B8B4A8' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.sl-section-more {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 2px 6px;
+  border: 1.5px solid transparent;
+}
+
+.sl-section-more:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
