@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>统一归档 // ARCHIVES | STUDY &amp; LOGS // 个人记录本</title>
+  <title>STUDY &amp; LOGS // 个人记录本</title>
   
   
-  <link rel="stylesheet" href="/css/tokens.css?v=my7bakzw">
-  <link rel="stylesheet" href="/css/layout.css?v=my7bakzw">
-  <link rel="stylesheet" href="/css/heatmap.css?v=my7bakzw">
-  <link rel="stylesheet" href="/css/post.css?v=my7bakzw">
+  <link rel="stylesheet" href="/css/tokens.css?v=my8v208a">
+  <link rel="stylesheet" href="/css/layout.css?v=my8v208a">
+  <link rel="stylesheet" href="/css/heatmap.css?v=my8v208a">
+  <link rel="stylesheet" href="/css/post.css?v=my8v208a">
   
   <style>
     :root {
@@ -161,16 +161,16 @@
   <div class="sl-stats-body">
     <div class="sl-stats-grid">
       <a class="sl-stat-tile sl-stat-tile--study" href="/study/">
-        <span>学习笔记: 0 篇</span>
+        <span>学习笔记: 1 篇</span>
       </a>
       <a class="sl-stat-tile sl-stat-tile--thought" href="/thoughts/">
         <span>随手感想: 0 条</span>
       </a>
       <a class="sl-stat-tile sl-stat-tile--log" href="/logs/">
-        <span>日常记录: 0 天</span>
+        <span>日常记录: 1 天</span>
       </a>
       <a class="sl-stat-tile sl-stat-tile--all" href="/archives/">
-        <span>全年活跃: 0 天</span>
+        <span>全年活跃: 1 天</span>
       </a>
     </div>
   </div>
@@ -211,10 +211,10 @@
     <div class="sl-inner-card sl-filter-panel">
       <div class="sl-filter-row">
         <span class="sl-filter-label">类型</span>
-        <button type="button" class="sl-pill is-active" data-filter-kind="all" data-kind="all">全部 (0)</button>
-        <button type="button" class="sl-pill" data-filter-kind="study" data-kind="study">学习 (0)</button>
+        <button type="button" class="sl-pill is-active" data-filter-kind="all" data-kind="all">全部 (2)</button>
+        <button type="button" class="sl-pill" data-filter-kind="study" data-kind="study">学习 (1)</button>
         <button type="button" class="sl-pill" data-filter-kind="thought" data-kind="thought">感想 (0)</button>
-        <button type="button" class="sl-pill" data-filter-kind="log" data-kind="log">日常 (0)</button>
+        <button type="button" class="sl-pill" data-filter-kind="log" data-kind="log">日常 (1)</button>
       </div>
 
       <div class="sl-filter-row">
@@ -229,9 +229,15 @@
         <select class="sl-filter-select" id="sl-archive-year" aria-label="按年份筛选">
           <option value="">全部年份</option>
           
+            <option value="2026">2026 年</option>
+          
         </select>
         <select class="sl-filter-select" id="sl-archive-cat" aria-label="按分类筛选">
           <option value="">全部分类</option>
+          
+            <option value="游戏开发">游戏开发</option>
+          
+            <option value="ECS">ECS</option>
           
         </select>
         <button type="button" class="sl-btn" id="sl-archive-reset">重置筛选</button>
@@ -241,22 +247,36 @@
     </div>
 
     <div class="sl-archive-status">
-      <span id="sl-archive-count">共 0 篇记录</span>
+      <span id="sl-archive-count">共 2 篇记录</span>
       <span id="sl-archive-active-filters" class="sl-mini-label"></span>
     </div>
 
     <div class="sl-stack" id="sl-archive-list">
       
-        <div class="sl-empty-inline">
-          <h3 class="sl-empty-title">暂无任何记录</h3>
-          <p class="sl-empty-desc">仓库已清空，使用以下命令创建你的第一篇学习笔记、随手感想或日常记录：</p>
-          <div class="sl-empty-cmds">
-            <code class="sl-empty-cmd">npx hexo new study "第一篇学习笔记"</code>
-            <code class="sl-empty-cmd">npx hexo new thought "第一条随手感想"</code>
-            <code class="sl-empty-cmd">npx hexo new log "2026-12-28"</code>
-          </div>
-        </div>
       
+        <article class="sl-archive-item">
+          <div class="sl-archive-meta">
+            <span class="sl-kind-badge sl-kind-badge--log">日常 LOG #1</span>
+            <span>2026-12-29</span>
+            
+          </div>
+          <a class="sl-archive-title" href="/2026/12/29/logs/2026-12-29/">2026-12-29</a>
+          <p class="sl-card-excerpt"></p>
+          
+        </article>
+      
+        <article class="sl-archive-item">
+          <div class="sl-archive-meta">
+            <span class="sl-kind-badge sl-kind-badge--study">学习 STUDY</span>
+            <span>2026-12-29</span>
+            
+              <span>· 游戏开发 / ECS</span>
+            
+          </div>
+          <a class="sl-archive-title" href="/2026/12/29/study/%5BEcslite%5D-Entity/">[Ecslite] Entity</a>
+          <p class="sl-card-excerpt">E1-生命周期管理 实体创建 | 实体销毁 | ID分配 存储结构 标识组件数量 标识实体有效性 标识对应 组件数据 的索引 回收栈 回收栈[回收栈Size] &amp;#x3D; EntityID Gen代 标识实体有效</p>
+          
+        </article>
       
     </div>
   </div>
@@ -296,8 +316,8 @@
 </div>
 
 
-  <script src="/js/heatmap.js?v=my7bakzw"></script>
-  <script src="/js/toc.js?v=my7bakzw"></script>
-  <script src="/js/filter-search.js?v=my7bakzw"></script>
+  <script src="/js/heatmap.js?v=my8v208a"></script>
+  <script src="/js/toc.js?v=my8v208a"></script>
+  <script src="/js/filter-search.js?v=my8v208a"></script>
 </body>
 </html>

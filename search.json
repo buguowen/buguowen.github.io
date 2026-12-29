@@ -1,1 +1,1 @@
-[]
+[{"title":"2026-12-29","url":"/2026/12/29/logs/2026-12-29/","date":"2026-12-29","datetime":"2026-12-29 23:25","year":"2026","kind":"log","logNumber":1,"categories":[],"tags":[],"excerpt":"PLAYED: 旋转音律 | vivid/status DONE: 看Ecslite"},{"title":"[Ecslite] Entity","url":"/2026/12/29/study/[Ecslite]-Entity/","date":"2026-12-29","datetime":"2026-12-29 23:21","year":"2026","kind":"study","logNumber":null,"categories":["游戏开发","ECS"],"tags":[],"excerpt":"E1-生命周期管理 实体创建 | 实体销毁 | ID分配 存储结构 标识组件数量 标识实体有效性 标识对应 组件数据 的索引 回收栈 回收栈[回收栈Size] &#x3D; EntityID Gen代 标识实体有效"}]
